@@ -138,6 +138,16 @@
                         <!-- 內文將由 JS 注入 -->
                     </div>
                 </div>
+
+                <!-- 歷屆試題區塊 (修正缺少的 DOM 元素) -->
+                <div id="past-papers-section" class="mt-16 hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 pb-2 border-b-2 border-gray-100 inline-flex items-center">
+                        <i class="fa-solid fa-pen-to-square mr-3 text-purple-600"></i>歷屆試題 (DSE)
+                    </h3>
+                    <div id="past-papers-content" class="space-y-6">
+                        <!-- 試題將由 JS 注入 -->
+                    </div>
+                </div>
             </article>
         </div>
 
@@ -227,6 +237,228 @@
                     <p>子曰：「君子病無能焉，不病人之不己知也。」（《衛靈公》第十五）</p>
                     <p>子曰：「君子求諸己，小人求諸人。」（《衛靈公》第十五）</p>
                 `
+                // 新增這段 pastPapers 陣列
+                , pastPapers: [
+                    {
+                        year: '2019',
+                        question: `
+                            <p class="mb-3 text-gray-700">試根據以下《論仁、論孝、論君子》中論孝的章節回答所附問題。</p>
+                            <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-4 mb-4 text-gray-800 rounded-r-lg text-classical">
+                                樊遲御，子告之曰：「孟孫問孝於我，我對曰，無違。」樊遲曰：「何謂也？」子曰：「生事之以禮；死葬之以禮；祭之以禮。」子曰：「事父母幾諫，見志不從，又敬不違，勞而不怨。」
+                            </blockquote>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(i) 「無違」和「不違」分別指什麼？</p>
+                                    <ul class="list-none space-y-2 pl-4 text-gray-700">
+                                        <li class="p-2 hover:bg-gray-50 rounded">A. 「無違」指不要違反自己的心志；「不違」指不要違反父母的意願。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">B. 「無違」指不要違反父母的意願；「不違」指不要違反自己的心志。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">C. 「無違」指不要違反禮法；「不違」指不要違反父母的意願。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">D. 「無違」指不要違反父母的意願；「不違」指不要違反禮法。</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(ii) 孔子說要做到「無違」和「不違」才是孝，但是有人批評在實踐時可能會有矛盾。試指出在什麼情況下兩者可能會有矛盾。</p>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(iii) 孔子會怎樣回應以上批評？試就有關章節或研習所得略加說明。</p>
+                                </div>
+                            </div>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(i) 答案</span>
+                                    <p class="text-gray-800 font-semibold pl-2">C</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(ii) 參考答案</span>
+                                    <p class="text-gray-700 pl-2">當<strong>父母的行為或意願違反禮法</strong>（或做不道德的事情）時，兩者便會產生矛盾。因為子女若堅守「無違」（遵守禮法），便可能要違背父母的意願；但若堅守「不違」（順從父母意願，不冒犯他們），便會違反禮法。</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(iii) 參考答案</span>
+                                    <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                                        <li>孔子認為當父母有錯（違反禮法）時，子女應<strong>「幾諫」</strong>，即婉轉地勸告父母，以求兩全其美。</li>
+                                        <li>若父母不接納勸告（見志不從），子女仍要<strong>保持恭敬的態度，不冒犯他們（又敬不違）</strong>，並為父母犯錯而擔憂，但不對父母心生怨恨（勞而不怨）。</li>
+                                        <li>由此可見，孔子認為在矛盾發生時，不應盲目助紂為虐，盡了勸諫的義務後，仍應以維持對父母的敬愛與親情為重。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2020',
+                        question: `
+                            <p class="mb-3 text-gray-700">試根據《論仁、論孝、論君子》中「論君子」的章節及《岳陽樓記》回答所附問題。</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(i) 《岳陽樓記》中，范仲淹認為古仁人「進亦愛，退亦愛」。「愛」的對象是：</p>
+                                    <ul class="list-none space-y-2 pl-4 text-gray-700">
+                                        <li class="p-2 hover:bg-gray-50 rounded">A. 「進」則愛人民，「退」則愛君主。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">B. 「進」則愛君主，「退」則愛人民。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">C. 「進」則愛人民，「退」則愛自己。</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded">D. 「進」則愛自己，「退」則愛人民。</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(ii) 在「論君子」的章節中，孔子認為君子「不憂不懼」。「不憂」的對象是：</p>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-2">(iii) 承上題，君子的「不憂」與古仁人的「憂」對象各有不同，試任擇其一，說明對你的啟發。</p>
+                                </div>
+                            </div>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(i) 答案</span>
+                                    <p class="text-gray-800 font-semibold pl-2">A</p>
+                                    <p class="text-xs text-gray-500 pl-2 mt-1">（註：《岳陽樓記》原文為「進亦憂，退亦憂」。「進」指「居廟堂之高」，即在朝廷做官，故憂/愛其民；「退」指「處江湖之遠」，即退隱江湖，故憂/愛其君。）</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(ii) 參考答案</span>
+                                    <p class="text-gray-700 pl-2">君子「不憂」的對象是<strong>自己（個人的品德或修養）</strong>。因為君子「內省不疚」，只要反求諸己、問心無愧，就不會為外在的遭遇或別人的評價而憂愁。</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-1">(iii) 參考答案</span>
+                                    <p class="text-gray-700 pl-2 font-semibold mb-2">以下任擇其一回答皆可：</p>
+                                    <ul class="list-disc pl-6 text-gray-700 space-y-3">
+                                        <li><strong>選擇君子的「不憂」：</strong>君子注重個人道德修養，凡事反求諸己。這啟發我在現代競爭激烈的社會中，只要做事盡了本分、合乎道義，便能問心無愧。我們不需要盲目與他人比較，或過分在意不可控的外在結果與別人目光，這有助於保持豁達的心境與心理健康。</li>
+                                        <li><strong>選擇古仁人的「憂」：</strong>古仁人「先天下之憂而憂」，以天下為己任。這啟發我作為社會的一分子，不應只顧追求個人的物質利益或享樂，而應培養社會責任感。我們應該多關心社會時事、幫助弱勢社群，在自己能力範圍內為社會作出貢獻，展現無私的精神。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2021',
+                        question: `
+                            <p class="mb-3 text-gray-700 text-lg">《論仁、論孝、論君子》其中一則說君子的心胸坦率寬大，小人卻局促憂愁。試摘錄有關句子。</p>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-classical text-xl tracking-wider border-l-4 border-blue-400 bg-blue-50 py-2 px-4 rounded-r">君子坦蕩蕩，小人長戚戚。</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2022',
+                        question: `
+                            <p class="mb-3 text-gray-700 text-lg">試解釋以下文句中的<strong>粗體字</strong>，並把答案寫在橫線上。（粗體字為「<strong>約</strong>」）</p>
+                            <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-4 mb-4 text-gray-800 rounded-r-lg text-classical">
+                                （i） 不仁者，不可以久處<strong>約</strong>，不可以長處樂。《論仁、論孝、論君子》
+                            </blockquote>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-xl tracking-wider">窮困 / 貧困 / 困苦</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2023',
+                        question: `
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="mb-3 text-gray-700 text-lg">1. 試解釋以下文句中的<strong>粗體字</strong>，並把答案寫在橫線上。（粗體字為「<strong>惡</strong>」）</p>
+                                    <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-4 text-gray-800 rounded-r-lg text-classical">
+                                        君子去仁，<strong>惡</strong>乎成名？《論仁、論孝、論君子》
+                                    </blockquote>
+                                </div>
+                                <div>
+                                    <p class="mb-3 text-gray-700 text-lg">2. 根據《論仁、論孝、論君子》一文，填補下列空格。</p>
+                                    <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-4 text-gray-800 rounded-r-lg text-classical">
+                                        君子<span class="inline-block w-48 border-b-2 border-gray-400 mx-2"></span>，孫以出之，信以成之。君子哉！
+                                    </blockquote>
+                                </div>
+                            </div>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">1. 字詞解釋答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-xl tracking-wider">怎麼 / 如何 / 哪裏</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">2. 默書填充答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-classical text-xl tracking-wider border-l-4 border-blue-400 bg-blue-50 py-2 px-4 rounded-r">義以為質，禮以行之</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2025',
+                        question: `
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="mb-3 text-gray-700 font-bold">1. 以下句子摘錄自《論仁、論孝、論君子》，哪兩句中的「之」字用法相同？ (2分)</p>
+                                    <ol class="list-decimal pl-6 space-y-2 text-gray-700 mb-4 text-classical">
+                                        <li>父母<span class="font-bold border-b border-gray-500">之</span>年，不可不知也。</li>
+                                        <li>君子病無能焉，不病人<span class="font-bold border-b border-gray-500">之</span>不己知也。</li>
+                                        <li>君子成人<span class="font-bold border-b border-gray-500">之</span>美，不成人<span class="font-bold border-b border-gray-500">之</span>惡。小人反是。</li>
+                                        <li>樊遲御，子告<span class="font-bold border-b border-gray-500">之</span>曰：「孟孫問孝於我，我對曰，無違。」</li>
+                                    </ol>
+                                    <ul class="list-none space-y-2 pl-4 text-gray-700">
+                                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer">A. (1)、(2)</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer">B. (1)、(3)</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer">C. (2)、(4)</li>
+                                        <li class="p-2 hover:bg-gray-50 rounded cursor-pointer">D. (3)、(4)</li>
+                                    </ul>
+                                </div>
+                                <div class="border-t border-gray-200 pt-4">
+                                    <p class="mb-3 text-gray-700 font-bold">2. 試就《論仁、論孝、論君子》一文，回答以下問題。</p>
+                                    <div class="space-y-4 pl-4">
+                                        <div>
+                                            <p class="mb-2 text-gray-700">(i) 文中哪一則說君子律己以嚴，小人卻常苛責他人？試摘錄有關句子。</p>
+                                            <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-3 text-gray-800 rounded-r-lg text-classical flex items-center">
+                                                子曰：「<span class="inline-block w-64 border-b-2 border-gray-400 mx-2"></span>」
+                                            </blockquote>
+                                        </div>
+                                        <div>
+                                            <p class="mb-2 text-gray-700">(ii) 孔子說「仁者安仁，知者利仁」，何者更為可貴？試加以說明。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">1. 答案</span>
+                                    <p class="text-gray-800 font-semibold pl-2 mb-1">B</p>
+                                    <p class="text-sm text-gray-600 pl-2 mt-2 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                        <strong>解析：</strong><br>
+                                        (1) 及 (3) 的「之」為<strong>結構助詞</strong>，解作「的」。<br>
+                                        (2) 的「之」為<strong>助詞</strong>，用於主謂之間，取消句子獨立性（沒有實在意思）。<br>
+                                        (4) 的「之」為<strong>代詞</strong>，解作「他」（指樊遲）。
+                                    </p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">2(i) 摘錄答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-classical text-xl tracking-wider border-l-4 border-blue-400 bg-blue-50 py-2 px-4 rounded-r">君子求諸己，小人求諸人。</p>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">2(ii) 參考答案</span>
+                                    <p class="text-gray-700 pl-2 leading-relaxed">
+                                        <strong>「安仁」更為可貴。</strong><br>
+                                        因為「仁者安仁」是指有仁德的人本於自然、發自內心去實踐仁德，將行仁視為安身立命之本，沒有任何功利目的或外在計較。<br>
+                                        相反，「知者利仁」是聰明人明白行仁德對自己有長遠巨大的利益而刻意去實行，動機上仍帶有功利、計較的色彩。因此，出於純粹道德自覺的「安仁」境界更高、更為可貴。
+                                    </p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
             },
             {
                 id: 'mengzi',
@@ -274,6 +506,44 @@
                     <p>孟子曰：「魚，我所欲也，熊掌，亦我所欲也；二者不可得兼，舍魚而取熊掌者也。生，亦我所欲也，義，亦我所欲也；二者不可得兼，舍生而取義者也。生亦我所欲，所欲有甚於生者，故不為苟得也；死亦我所惡，所惡有甚於死者，故患有所不辟也。如使人之所欲莫甚於生，則凡可以得生者，何不用也？使人之所惡莫甚於死者，則凡可以辟患者，何不為也？由是則生而有不用也，由是則可以辟患而有不為也。是故所欲有甚於生者，所惡有甚於死者。非獨賢者有是心也，人皆有之，賢者能勿喪耳。</p>
                     <p>一簞食，一豆羹，得之則生，弗得則死。呼爾而與之，行道之人弗受；蹴爾而與之，乞人不屑也。萬鍾則不辯禮義而受之。萬鍾於我何加焉？為宮室之美、妻妾之奉、所識窮乏者得我與？鄉為身死而不受，今為宮室之美為之；鄉為身死而不受，今為妻妾之奉為之；鄉為身死而不受，今為所識窮乏者得我而為之：是亦不可以已乎？此之謂失其本心。」</p>
                 `
+                , pastPapers: [
+                    {
+                        year: '2021',
+                        question: `
+                            <p class="mb-3 text-gray-700 text-lg">試解釋以下文句中的<strong>粗體字</strong>，並把答案寫在橫線上。（粗體字為「<strong>鄉</strong>」）</p>
+                            <blockquote class="border-l-4 border-blue-400 bg-blue-50 p-4 mb-4 text-gray-800 rounded-r-lg text-classical">
+                                (i) <strong>鄉</strong>為身死而不受，今為妻妾之奉為之。《魚我所欲也》
+                            </blockquote>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">答案</span>
+                                    <p class="text-gray-800 font-bold pl-2 text-xl tracking-wider">從前 / 以往 / 過去</p>
+                                    <p class="text-xs text-gray-500 pl-2 mt-1">（註：「鄉」通「向」）</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        year: '2022',
+                        question: `
+                            <p class="mb-3 text-gray-700 text-lg">《魚我所欲也》一文，孟子從正反兩方面論述「義」比「生」更為重要。試加以說明。</p>
+                        `,
+                        answer: `
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm font-bold mb-2">參考答案</span>
+                                    <ul class="list-disc pl-6 text-gray-700 space-y-3">
+                                        <li><strong>正面論述：</strong>孟子指出，雖然「生」是人所渴求的，但人有比生命更渴求的東西（即「義」），因此不會為求生存而苟且偷生（不為苟得），可見「義」的價值超越了「生」。</li>
+                                        <li><strong>反面論述：</strong>孟子指出，雖然「死」是人所厭惡的，但人有比死亡更厭惡的東西（即「不義」），因此即使面對死亡的禍患，也不會逃避（患有所不辟），寧死也不肯做不義之事。</li>
+                                        <li><strong>總結：</strong>孟子藉此正反論述，說明人「所欲有甚於生者，所惡有甚於死者」，論證了「義」比「生」更為重要，從而帶出「捨生取義」的主旨。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
             },
             {
                 id: 'xunzi',
@@ -1188,6 +1458,41 @@
             }
 
             articleContent.innerHTML = htmlContent;
+            
+            // 渲染歷屆試題邏輯
+            const pastPapersSection = document.getElementById('past-papers-section');
+            const pastPapersContent = document.getElementById('past-papers-content');
+            
+            if (data.pastPapers && data.pastPapers.length > 0) {
+                pastPapersSection.classList.remove('hidden');
+                let papersHTML = '';
+                data.pastPapers.forEach((paper) => {
+                    papersHTML += `
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="bg-purple-50 px-5 py-3 border-b border-purple-100 flex justify-between items-center">
+                                <span class="font-bold text-purple-700"><i class="fa-solid fa-clock-rotate-left mr-2"></i>${paper.year}年 DSE</span>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-gray-800 font-semibold mb-4 text-lg">${paper.question}</p>
+                                <details class="group">
+                                    <summary class="cursor-pointer text-sm text-blue-600 font-bold hover:text-blue-800 flex items-center select-none">
+                                        <i class="fa-solid fa-lightbulb mr-2 text-amber-500"></i>查看參考答案
+                                        <i class="fa-solid fa-chevron-down ml-auto group-open:rotate-180 transition-transform"></i>
+                                    </summary>
+                                    <div class="mt-4 p-4 bg-gray-50 rounded-lg text-gray-700 text-base border-l-4 border-amber-400 leading-relaxed">
+                                        ${paper.answer}
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    `;
+                });
+                pastPapersContent.innerHTML = papersHTML;
+            } else {
+                // 如果該篇章沒有歷屆試題，則隱藏區塊
+                pastPapersSection.classList.add('hidden');
+                pastPapersContent.innerHTML = '';
+            }
             
             // 滾動回頂部
             document.getElementById('content-area').scrollTop = 0;
